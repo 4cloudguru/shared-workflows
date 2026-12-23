@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.30.2](https://github.com/4cloudguru/shared-workflows/compare/v1.30.1...v1.30.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **tooling-pins:** move zizmor to 1.33.1 and osv-scanner to v2.8.1 ([#116](https://github.com/4cloudguru/shared-workflows/issues/116)) ([f7ce472](https://github.com/4cloudguru/shared-workflows/commit/f7ce4726977e4fcecaf9ebfeec075d83e66e20cb))
+
 ## [1.30.1](https://github.com/4cloudguru/shared-workflows/compare/v1.30.0...v1.30.1) (2026-12-23)
 
 
