@@ -329,24 +329,11 @@ jobs:
       # path by one glob and the credential ships with the report. The replay only
       # READS these trees; nothing after the checkouts needs git credentials.
       #
-      # NOT HERE: the registry and state-manager backends and frontends and
-      # terraform-suite-identity. They moved to Azure DevOps in 2026-09, and their
-      # GitHub copies are now private (four archived), so GITHUB_TOKEN gets "Not
-      # Found" on them and every replay failed from 2026-10-16. They left
-      # scope.json on 2026-10-21 (sethbacon/security-orchestration#196) rather
-      # than gaining a credential here: replaying those copies would be green
-      # over code nobody ships, and "all of them are public" above is what keeps
-      # this job free of any token but its own.
-      # `path` is the OLD name on purpose: scope.json's `dir` is what
-      # `--repos-root suite` resolves against, and renaming the repo did not
-      # rename the scope entry.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          {
-            persist-credentials: false,
-            repository: 4cloudguru/cloud-suite-ui,
-            path: suite/terraform-suite-ui,
-          }
+      # NOT HERE: the Terraform Suite (registry, state manager, suite-identity,
+      # suite-ui). It moved to Azure DevOps and its GitHub copies are no longer
+      # maintained, so replaying them would be green over code nobody ships.
+      # They left scope.json with it, and "all of them are public" above is what
+      # keeps this job free of any token but its own.
       # The two ADO extensions are siblings that COPY modules between each other
       # rather than sharing a versioned one, so a class found in either is
       # presumed in the other and every signature runs in both.
@@ -621,19 +608,11 @@ jobs:
 
       # SELF-OVERWRITE, resolved from scope.json rather than guessed.
       #
-      # Each copy of this workflow used to write the commit under test to
-      # `suite/${{ github.event.repository.name }}`. That is correct for sixteen
-      # repositories and WRONG for one: 4cloudguru/cloud-suite-ui occupies
-      # `suite/terraform-suite-ui` in scope.json, because scope.json still uses
-      # the directory name from before that repo was renamed and moved owners.
-      #
-      # So in that repository the sibling checkout put origin/main at
-      # suite/terraform-suite-ui, the self-overwrite put the PULL REQUEST'S code
-      # at suite/cloud-suite-ui, and the replay read the first. Its gate was
-      # green on code it had never looked at -- in the one copy whose entire
-      # reason to exist is blocking a merge on the PR's code. A real run shows
-      # both directories present, which is how it was confirmed rather than
-      # argued.
+      # A repository's directory here is scope.json's `dir`, which need not match
+      # its GitHub name: a rename moves the name and leaves `dir` alone. Writing
+      # the commit under test to `suite/<repository name>` was once wrong for
+      # exactly that reason -- the replay read the sibling checkout of
+      # origin/main and the required gate was green on code it had never seen.
       #
       # scope.json is the only thing that knows this mapping, so it is asked
       # rather than restated. A caller absent from scope.json is a hard failure:
@@ -673,13 +652,6 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-
-      # The credential-lifecycle signature is a type-aware Go analyzer; the
-      # replay invokes it with `go run` from its own module directory.
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: security-orchestration/remediation/signatures/credlifecycle/go.mod
-          cache-dependency-path: security-orchestration/remediation/signatures/credlifecycle/go.sum
 
       # Every ado-extension signature is node: premask-emission.cjs and
       # output-boundary.cjs are node analysers, and the other six shell out to
