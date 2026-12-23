@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.30.1](https://github.com/4cloudguru/shared-workflows/compare/v1.30.0...v1.30.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **signature-replay:** drop the cloud-suite-ui checkout and the Go toolchain ([#114](https://github.com/4cloudguru/shared-workflows/issues/114)) ([bf39260](https://github.com/4cloudguru/shared-workflows/commit/bf39260b2247f7de16325dadc85430d407e62304))
+
 ## [1.30.0](https://github.com/4cloudguru/shared-workflows/compare/v1.29.3...v1.30.0) (2026-11-06)
 
 
