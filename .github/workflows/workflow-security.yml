@@ -89,7 +89,7 @@ jobs:
           # check-zizmor-anchors' default; an `${{ env.* }}` indirection here
           # reads as a MISSING pin, and that reader is the thing keeping all
           # three in step.
-          version: "1.32.0"
+          version: "1.33.1"
           # DO NOT "simplify" this to the default. `advanced-security: true` is
           # the action's default and selects `--format=sarif`, where zizmor
           # EXITS 0 WHATEVER IT FINDS -- the gate silently becomes a reporter.
