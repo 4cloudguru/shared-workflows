@@ -29,6 +29,17 @@
 #       secrets:
 #         RELEASE_DISPATCH_APP_KEY: ${{ secrets.RELEASE_DISPATCH_APP_KEY }}
 #
+# KEEP THE KEY OUT OF REACH OF OTHER WORKFLOWS. Any workflow on any branch can
+# read a repository secret, so whoever can push a branch can read the key. Store
+# it in an environment that only `main` may use, and name that environment:
+#
+#       with:
+#         environment: release-automation
+#
+# A calling job cannot set `environment:` itself, which is why this is an input.
+# Still pass the secret by name as above: a caller has to, even when the secret
+# exists only in the environment, and the environment's value wins.
+#
 # Name the secret. `secrets: inherit` forwards EVERY secret in the calling
 # repository to a workflow in another owner's repository -- zizmor flags it
 # (secrets-inherit), and it is a strange over-grant to introduce through a
@@ -55,6 +66,13 @@ on:
         description: release-please manifest path, relative to the caller's repo root.
         type: string
         default: .release-please-manifest.json
+      environment:
+        description: >-
+          Name of a GitHub environment in the caller's repository that holds
+          RELEASE_DISPATCH_APP_KEY. Empty means no environment: the job then
+          reads the key the caller passed, which is a repository secret.
+        type: string
+        default: ""
     secrets:
       RELEASE_DISPATCH_APP_KEY:
         description: >-
@@ -85,6 +103,12 @@ jobs:
     # This job mints an App token that can write contents and pull requests. A
     # hung run holding that is worse than a failed one.
     timeout-minutes: 15
+    # An empty name means no environment (tested, both ways). `deployment: false`
+    # keeps the protection rules and the secrets, and skips the deployment record
+    # that every push to main would otherwise add.
+    environment:
+      name: ${{ inputs.environment }}
+      deployment: false
     steps:
       # Egress audit, carried UP from the callers rather than dropped.
       #
@@ -127,7 +151,7 @@ jobs:
           APP_KEY: ${{ secrets.RELEASE_DISPATCH_APP_KEY }}
         run: |
           if [ -z "${APP_ID}" ] || [ -z "${APP_KEY}" ]; then
-            echo "::error::Missing release App credentials. Set the repository variable RELEASE_DISPATCH_APP_ID and the repository secret RELEASE_DISPATCH_APP_KEY, and install that App on this repository with contents:write and pull-requests:write."
+            echo "::error::Missing release App credentials. Set the repository variable RELEASE_DISPATCH_APP_ID and the secret RELEASE_DISPATCH_APP_KEY (on the repository, or in the environment this workflow is called with), and install that App on this repository with contents:write and pull-requests:write."
             exit 1
           fi
 

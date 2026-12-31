@@ -55,6 +55,20 @@ repository. `zizmor` flags it (`secrets-inherit`), and it would be an odd
 over-grant to introduce via workflows whose purpose is least privilege — which
 is exactly what the first draft of this did, and what the linter caught.
 
+**Keep the release key in an environment.** Any workflow on any branch can read a
+repository secret, so whoever can push a branch can read the key. Create an
+environment whose deployment branch rule allows only `main`, store
+`RELEASE_DISPATCH_APP_KEY` there, and pass its name:
+
+```yaml
+    with:
+      environment: release-automation
+```
+
+Keep the `secrets:` block as above: a caller has to pass the secret by name even
+when it exists only in the environment. Delete the repository secret afterwards;
+as long as it exists, the environment protects nothing.
+
 `vars` resolves against the **caller's** repository, so per-repo values such as
 `RELEASE_DISPATCH_APP_ID` stay where they are and nothing about App installations
 changes.
