@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.0](https://github.com/4cloudguru/shared-workflows/compare/v1.30.2...v1.31.0) (2027-01-01)
+
+
+### Features
+
+* **release-please:** read the App key from a caller's environment ([#119](https://github.com/4cloudguru/shared-workflows/issues/119)) ([f1cdce4](https://github.com/4cloudguru/shared-workflows/commit/f1cdce4273cc61daef3df41a94acd4337855d21c))
+
 ## [1.30.2](https://github.com/4cloudguru/shared-workflows/compare/v1.30.1...v1.30.2) (2026-12-23)
 
 
