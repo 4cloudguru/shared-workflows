@@ -64,6 +64,11 @@ permissions:
 jobs:
   release-please:
     uses: ./.github/workflows/release-please.yml
+    # The key is in this environment, which only main can use
+    # (sethbacon/azure-pipelines-terraform#754). A job that calls a workflow
+    # cannot set `environment:` itself, so it is an input.
+    with:
+      environment: release-automation
     # Exactly one secret, named. NOT `secrets: inherit` -- that forwards every
     # secret in this repository to the called workflow, which zizmor flags
     # (secrets-inherit) and which would be a strange over-grant to introduce
