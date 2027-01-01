@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.1](https://github.com/4cloudguru/shared-workflows/compare/v1.31.0...v1.31.1) (2027-01-01)
+
+
+### CI
+
+* use the release App key only from main ([#121](https://github.com/4cloudguru/shared-workflows/issues/121)) ([8f8a158](https://github.com/4cloudguru/shared-workflows/commit/8f8a1583bb4da1e9fdc57414f3cf1b5671ae9e49))
+
 ## [1.31.0](https://github.com/4cloudguru/shared-workflows/compare/v1.30.2...v1.31.0) (2027-01-01)
 
 
